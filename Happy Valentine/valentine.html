@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine, Sayang!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ff6666);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .heart {
+            font-size: 5em;
+            color: #ff0000;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .photo {
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 5px solid #fff;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        button {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Valentine, Sayang! 💖</h1>
+    <div class="heart">❤️</div>
+    
+    <!-- Foto: Ganti src dengan URL foto kamu, atau gunakan input file -->
+    <img id="photo" class="photo" src="https://via.placeholder.com/300x200/ffcccc/ffffff?text=Ganti+dengan+Foto+Kamu" alt="Foto Pacar">
+    <input type="file" id="fileInput" accept="image/*">
+    <button onclick="changePhoto()">Ganti Foto</button>
+    
+    <!-- Ucapan yang bisa diedit -->
+    <div class="message" id="message" contenteditable="true">
+        Sayang, kamu adalah cahaya dalam hidupku. Terima kasih sudah selalu ada di sampingku. Aku mencintaimu lebih dari apa pun di dunia ini. Happy Valentine! 😘
+    </div>
+    
+    <p>Klik pada teks di atas untuk mengedit ucapanmu sendiri!</p>
+    
+    <script>
+        // Fungsi untuk mengganti foto via upload
+        function changePhoto() {
+            const fileInput = document.getElementById('fileInput');
+            const photo = document.getElementById('photo');
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photo.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Opsional: Simpan perubahan teks (tapi ini hanya sementara di browser)
+        // Jika ingin permanen, kamu perlu backend seperti Firebase atau simpan manual.
+    </script>
+</body>
+</html>
